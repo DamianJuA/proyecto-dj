@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrar Galería</title>
+  <link rel="stylesheet" href="css/admin-galeria.css">
+</head>
+<body>
+
+  <section class="galeria-admin">
+    <div class="container">
+      <h1>Administrar Galería</h1>
+
+      <form id="formGaleria" enctype="multipart/form-data">
+        <input
+          type="text"
+          id="titulo"
+          placeholder="Título"
+          required
+        >
+
+        <textarea
+          id="descripcion"
+          placeholder="Descripción"
+        ></textarea>
+
+        <input
+          type="file"
+          id="archivo"
+          accept="image/*,video/*"
+          required
+        >
+
+        <button type="submit">Subir</button>
+      </form>
+
+      <p id="mensaje"></p>
+
+      <div id="galeriaLista" class="galeria-grid"></div>
+    </div>
+  </section>
+
+  <!-- Protección del panel -->
+  <script src="js/inicio.js"></script>
+
+  <script src="js/admin-galeria.js"></script>
+
+</body>
+</html>

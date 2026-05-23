@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador | Cabinas DJ</title>
+  <link rel="stylesheet" href="css/admin-login.css">
+</head>
+<body>
+
+  <section class="login-section">
+    <div class="login-card">
+      
+      <img src="/Dj/imagenes/Logo.jpeg" alt="Cabinas DJ" class="login-logo">
+
+      <h1>Panel de Administración</h1>
+      <p>Acceso exclusivo para administradores</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="admin@cabinasdj.com"
+            required
+          >
+        </div>
+
+        <div class="input-group">
+          <label for="password">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="••••••••"
+            required
+          >
+        </div>
+
+        <button type="submit">Iniciar sesión</button>
+
+        <p id="mensaje" class="mensaje"></p>
+      </form>
+
+    </div>
+  </section>
+
+  <script src="js/admin-login.js"></script>
+</body>
+</html>

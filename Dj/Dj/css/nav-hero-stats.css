@@ -1,0 +1,955 @@
+/* 
+   NAVEGACIÓN
+   */
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgb(17, 0, 19);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgb(0, 255, 255);
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  
+  width: 120px;
+  height: 60px;
+
+  /* Colocar la imagen como fondo */
+  background-image: url("/Dj/imagenes/Logo.jpeg"); 
+  background-size: contain;    
+  background-repeat: no-repeat;  
+  background-position: center;   
+
+  animation: logoFloat 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* Keyframes */
+@keyframes logoFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  25% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+  75% {
+    transform: translateY(4px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+
+.nav-links a {
+  color: var(--white); text-decoration: none; font-size: 0.85rem;
+  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  opacity: 0.7; transition: opacity 0.2s, color 0.2s;
+}
+
+.nav-links a:hover { opacity: 1; color: var(--white); }
+
+.nav-cta {
+  background-color: #111111;
+  padding: 0.55rem 1.4rem; border-radius: 2px;
+  font-weight: 500; font-size: 0.85rem; text-decoration: none;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  transition: background 0.2s;
+  color: rgb(0, 225, 255);
+  border: 4px solid #000000;
+  
+}
+
+.nav-cta:hover { background: var(--dark2); }
+
+
+/* =============================================
+   HERO
+   ============================================= */
+
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative; overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(212,160,23,0.08) 0%, transparent 70%),
+              linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
+}
+
+/* Cuadrícula fondo  DJ */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12; /* más visible */
+
+  background-image:
+    linear-gradient(rgb(0, 255, 255) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255, 0, 255) 1px, transparent 1px);
+
+  background-size: 60px 60px;
+
+  filter:
+    drop-shadow(0 0 4px #00ffff)
+    drop-shadow(0 0 8px #ff00ff)
+    drop-shadow(0 0 12px #00ffff);
+
+  animation: gridPulse 6s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% {
+    opacity: 0.08;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.16;
+    transform: scale(1.02);
+  }
+}
+
+.hero-badge {
+  position: relative;
+  display: inline-block;
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid rgba(212,160,23,0.4);
+  padding: 0.35rem 1rem; border-radius: 2px; margin-bottom: 1.5rem;
+}
+
+/* 
+   TÍTULO nombre dj
+  */
+.hero h1 {
+  position: relative;
+  z-index: 2;
+
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 12vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  margin-bottom: 0.8rem;
+  color: #00031e;
+
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.9),
+    0 0 6px rgba(0, 255, 255, 0.35),
+    0 0 14px rgba(0, 255, 255, 0.20),
+    0 0 24px rgba(255, 0, 255, 0.12);
+
+  animation:
+    heroTitleEntrance 1.2s ease-out both,
+    heroTitlePulse 3s ease-in-out infinite;
+}
+
+.hero h1 span {
+  color: #4e0248;
+  text-shadow:
+    0 0 3px rgba(125, 249, 255, 0.8),
+    0 0 8px rgba(125, 249, 255, 0.30),
+    0 0 16px rgba(255, 0, 255, 0.12);
+}
+
+@keyframes heroTitleEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroTitlePulse {
+  0%, 100% {
+    transform: scale(1);
+    text-shadow:
+      0 0 2px rgba(255, 255, 255, 0.9),
+      0 0 6px rgba(0, 255, 255, 0.35),
+      0 0 14px rgba(0, 255, 255, 0.20),
+      0 0 24px rgba(255, 0, 255, 0.12);
+  }
+
+  50% {
+    transform: scale(1.015);
+    text-shadow:
+      0 0 3px rgba(255, 255, 255, 1),
+      0 0 10px rgba(0, 255, 255, 0.45),
+      0 0 18px rgba(0, 255, 255, 0.28),
+      0 0 30px rgba(255, 0, 255, 0.18);
+  }
+}
+
+.hero-sub {
+  position: relative;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gray); margin-bottom: 2.5rem;
+}
+
+.hero-btns {
+  position: relative;
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+}
+
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--gray); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+
+.hero-scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+
+/* =============================================
+   STATS
+   ============================================= */
+
+.stats {
+  background: var(--dark2);
+  border-top: 1px solid rgba(212,160,23,0.15);
+  border-bottom: 1px solid rgba(212,160,23,0.15);
+  padding: 3rem 2rem;
+}
+
+.stats-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2rem; text-align: center;
+}
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem; color: var(--gold); line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.8rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gray); margin-top: 0.3rem;
+}
+
+/* =========================================================
+   🛒 BOTÓN FLOTANTE DEL CARRITO (ESTILO DJ NEÓN)
+========================================================= */
+
+.carrito-float-btn {
+  position: fixed;
+  right: 25px;
+  bottom: 95px; /* arriba del botón de música */
+
+  width: 68px;
+  height: 68px;
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #00f7ff, #a100ff);
+  color: #ffffff;
+  font-size: 1.9rem;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 12px rgba(0, 247, 255, 0.45),
+    0 0 30px rgba(161, 0, 255, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+
+  z-index: 9997;
+  transition: all 0.3s ease;
+}
+
+.carrito-float-btn:hover {
+  transform: scale(1.08) translateY(-3px);
+  box-shadow:
+    0 0 18px rgba(0, 247, 255, 0.65),
+    0 0 40px rgba(255, 0, 255, 0.45),
+    0 12px 35px rgba(0, 0, 0, 0.55);
+}
+
+.carrito-float-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   🔴 BADGE DEL CARRITO
+========================================================= */
+
+#carrito-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 2px solid #000;
+
+  background: linear-gradient(135deg, #ff008c, #ff5e00);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+
+  box-shadow:
+    0 0 10px rgba(255, 0, 140, 0.55),
+    0 0 18px rgba(255, 94, 0, 0.35);
+}
+
+#carrito-badge:empty,
+#carrito-badge[data-count="0"] {
+  display: none;
+}
+
+/* =========================================================
+   🌑 OVERLAY
+========================================================= */
+
+#carrito-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+
+  z-index: 9998;
+}
+
+#carrito-overlay.activo {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================================
+   🛒 PANEL DEL CARRITO (FLOTANTE)
+========================================================= */
+.carrito-float-btn {
+  position: fixed;
+  right: 25px;
+
+  /* Ajusta este valor según la altura de tu botón de música */
+  bottom: 180px;
+
+  width: 68px;
+  height: 68px;
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(135deg, #00f7ff, #a100ff);
+  color: #ffffff;
+  font-size: 1.9rem;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 12px rgba(0, 247, 255, 0.45),
+    0 0 30px rgba(161, 0, 255, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+
+  z-index: 9997;
+  transition: all 0.3s ease;
+}
+
+/* =========================================================
+   PANEL DEL CARRITO
+========================================================= */
+
+#carrito-panel {
+  position: fixed;
+  right: 25px;
+
+  /* Debe quedar arriba del botón flotante */
+  bottom: 265px;
+
+  width: 420px;
+  max-width: calc(100vw - 30px);
+  max-height: 80vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(0, 247, 255, 0.35);
+  border-radius: 24px;
+
+  box-shadow:
+    0 0 18px rgba(0, 247, 255, 0.18),
+    0 0 40px rgba(161, 0, 255, 0.12),
+    0 20px 60px rgba(0, 0, 0, 0.55);
+
+  overflow: hidden;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.96);
+
+  transition: all 0.35s ease;
+  z-index: 9999;
+}
+
+#carrito-panel.activo {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.carrito-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  padding: 1.4rem 1.5rem;
+  border-bottom: 1px solid rgba(0, 247, 255, 0.12);
+}
+
+.carrito-header h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #00f7ff;
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.35);
+}
+
+.carrito-header-sub {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  color: #9a9a9a;
+}
+
+.carrito-cerrar {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.carrito-cerrar:hover {
+  background: rgba(255, 0, 100, 0.15);
+  color: #ff4d7a;
+  transform: rotate(90deg);
+}
+
+/* =========================================================
+   ALERTA
+========================================================= */
+
+#carrito-alerta {
+  padding: 0 1.5rem;
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.carrito-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.carrito-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.carrito-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 247, 255, 0.25);
+  border-radius: 20px;
+}
+
+/* =========================================================
+   CARRITO VACÍO
+========================================================= */
+
+#carrito-vacio {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #bbbbbb;
+}
+
+.carrito-vacio-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+#carrito-vacio p {
+  line-height: 1.7;
+  margin: 0;
+}
+
+#carrito-vacio a {
+  color: #00f7ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#carrito-vacio a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   ➕ ➖ BOTONES DE SUMAR Y RESTAR (ESTILO DJ PREMIUM)
+========================================================= */
+
+.carrito-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+/* Botones + y - */
+.carrito-item-actions button {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(0, 247, 255, 0.35);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: radial-gradient(
+      circle at top left,
+      rgba(255, 255, 255, 0.15),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(0, 247, 255, 0.18),
+      rgba(161, 0, 255, 0.18)
+    );
+
+  backdrop-filter: blur(8px);
+
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 10px rgba(0, 247, 255, 0.18),
+    0 0 22px rgba(161, 0, 255, 0.12),
+    inset 0 0 10px rgba(255, 255, 255, 0.04);
+
+  transition: all 0.25s ease;
+}
+
+/* Efecto hover */
+.carrito-item-actions button:hover {
+  transform: translateY(-2px) scale(1.12);
+  border-color: rgba(255, 0, 255, 0.65);
+
+  box-shadow:
+    0 0 16px rgba(0, 247, 255, 0.35),
+    0 0 30px rgba(255, 0, 255, 0.22),
+    0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Efecto click */
+.carrito-item-actions button:active {
+  transform: scale(0.92);
+}
+
+/* Focus accesible */
+.carrito-item-actions button:focus {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(0, 247, 255, 0.18),
+    0 0 18px rgba(255, 0, 255, 0.2);
+}
+
+/* Número de cantidad */
+.carrito-item-actions span {
+  min-width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 247, 255, 0.12);
+
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+
+  box-shadow:
+    inset 0 0 8px rgba(0, 247, 255, 0.04);
+}
+
+/* Colores opcionales distintos */
+.carrito-item-actions button:first-child {
+  color: #ff8aa5; /* botón - */
+}
+
+.carrito-item-actions button:last-child {
+  color: #7dffcf; /* botón + */
+}
+
+/* Hover mantiene color blanco */
+.carrito-item-actions button:hover {
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .carrito-item-actions {
+    gap: 0.6rem;
+  }
+
+  .carrito-item-actions button {
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+  }
+
+  .carrito-item-actions span {
+    min-width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+}
+
+.carrito-item-delete {
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.8rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(255, 77, 122, 0.28);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 77, 122, 0.12),
+    rgba(255, 0, 85, 0.08)
+  );
+  color: #ff6a95;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carrito-item-delete::before {
+  content: "🛒 🗑️";
+}
+
+.carrito-item-delete:hover {
+  background: linear-gradient(135deg, #ff4d7a, #ff0055);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+/* 
+   FOOTER
+ */
+
+.carrito-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(0, 247, 255, 0.105);
+  background: rgba(5, 5, 5, 0.95);
+}
+
+.carrito-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.carrito-total-label {
+  color: #cfcfcf;
+  font-size: 0.95rem;
+}
+
+#carrito-total {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #00f7ff;
+  text-shadow: 0 0 8px rgba(0, 247, 255, 0.35);
+}
+
+.carrito-anticipo-nota {
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: #9c9c9c;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   BOTÓN MERCADO PAGO
+========================================================= */
+
+#btn-pagar-mp {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+
+  background: linear-gradient(90deg, #00f7ff, #a100ff);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 10px rgba(0, 247, 255, 0.35),
+    0 0 20px rgba(161, 0, 255, 0.2);
+
+  transition: all 0.3s ease;
+}
+
+#btn-pagar-mp:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 16px rgba(0, 247, 255, 0.45),
+    0 0 28px rgba(161, 0, 255, 0.3);
+}
+
+#btn-pagar-mp:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.carrito-mp-logo-row {
+  text-align: center;
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  color: #888888;
+}
+
+/* =========================================================
+   MODAL MERCADO PAGO
+========================================================= */
+
+#mp-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 10000;
+}
+
+#mp-modal.activo {
+  display: flex;
+}
+
+.mp-modal-box {
+  width: 92%;
+  max-width: 500px;
+  background: #ffffff;
+  color: #222222;
+  border-radius: 22px;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.mp-modal-logo {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.mp-modal-brand {
+  text-align: center;
+  font-weight: 700;
+  color: #009ee3;
+  margin-bottom: 1rem;
+}
+
+.mp-modal-cerrar-x {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f3f3;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.mp-modal-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.75rem 0;
+}
+
+.mp-modal-anticipo-highlight {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #f7fbff;
+  border: 1px solid #d9eefc;
+  text-align: center;
+}
+
+.mp-modal-anticipo-highlight .label {
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+.mp-modal-anticipo-highlight .monto {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #009ee3;
+  margin-top: 0.25rem;
+}
+
+.mp-modal-nota {
+  font-size: 0.85rem;
+  color: #666666;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.mp-modal-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.mp-btn-pagar,
+.mp-btn-cancelar {
+  width: 100%;
+  padding: 0.95rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mp-btn-pagar {
+  background: #009ee3;
+  color: #ffffff;
+}
+
+.mp-btn-cancelar {
+  background: #f3f3f3;
+  color: #333333;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .carrito-float-btn {
+    width: 62px;
+    height: 62px;
+    right: 20px;
+    bottom: 90px;
+    font-size: 1.7rem;
+  }
+
+  #carrito-panel {
+    right: 15px;
+    bottom: 165px;
+    width: calc(100vw - 30px);
+    max-height: 75vh;
+  }
+
+  .carrito-header,
+  .carrito-body,
+  .carrito-footer {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .carrito-float-btn {
+    width: 58px;
+    height: 58px;
+    right: 16px;
+    bottom: 85px;
+    font-size: 1.6rem;
+  }
+
+  #carrito-panel {
+    right: 10px;
+    bottom: 155px;
+    width: calc(100vw - 20px);
+    max-height: 72vh;
+    border-radius: 20px;
+  }
+
+  #carrito-total {
+    font-size: 1.15rem;
+  }
+
+  .mp-modal-box {
+    padding: 1.5rem;
+  }
+}

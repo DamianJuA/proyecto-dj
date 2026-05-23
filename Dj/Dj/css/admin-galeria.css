@@ -1,0 +1,75 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(-45deg, #000, #240046, #001d3d, #000);
+  background-size: 400% 400%;
+  animation: fondo 15s ease infinite;
+  color: white;
+  min-height: 100vh;
+  margin: 0;
+}
+
+@keyframes fondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem;
+}
+
+h1 {
+  color: #00f2ff;
+  margin-bottom: 2rem;
+}
+
+form {
+  background: rgba(17, 17, 17, 0.92);
+  padding: 2rem;
+  border-radius: 20px;
+  margin-bottom: 2rem;
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+}
+
+button {
+  background: linear-gradient(90deg, #00f2ff, #a100ff);
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(17, 17, 17, 0.92);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.card button {
+  background: linear-gradient(90deg, #ff3b3b, #ff8a00);
+  color: white;
+}

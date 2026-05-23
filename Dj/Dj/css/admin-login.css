@@ -1,0 +1,215 @@
+/*pal login */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+ 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(
+    -45deg,
+    #00f2ff,
+    #800073,
+    #1a1a1a,
+    #00cffe
+  );
+  background-size: 400% 400%;
+  animation: djBackground 15s ease infinite;
+  min-height: 100vh;
+  color: #110101;
+  overflow-x: hidden;
+}
+
+/* Animación del fondo */
+@keyframes djBackground {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  25% {
+    background-position: 50% 100%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  75% {
+    background-position: 50% 0%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* Sección principal */
+.login-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Tarjeta */
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(17, 17, 17, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 28px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 25px rgb(55, 212, 209),
+    0 15px 40px rgba(0, 0, 0, 0.65);
+  transition: all 0.35s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 35px rgb(0, 255, 255),
+    0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+/* Logo */
+.login-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #00f2ff;
+  padding: 4px;
+  background: #000;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 20px rgb(144, 0, 255);
+}
+
+/* Título */
+.login-card h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #00ffd9;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Subtítulo */
+.login-card p {
+  color: #cccccc;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+/* Grupo de inputs */
+.input-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #f5f5f5;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Inputs */
+.input-group input {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  background: #0b0b0b;
+  border: 2px solid #00d0ff;
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input::placeholder {
+  color: #777;
+}
+
+.input-group input:focus {
+  border-color: #00f2ff;
+  box-shadow: 0 0 12px rgb(212, 0, 255);
+}
+
+/* Botón */
+button {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #00f9f1, #cb74f7);
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgb(0, 166, 255);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgb(0, 255, 255);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Mensajes */
+.mensaje {
+  margin-top: 1rem;
+  min-height: 22px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.mensaje.error {
+  color: #ff6b6b;
+}
+
+.mensaje.success {
+  color: #7dffb3;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .login-card {
+    padding: 2.2rem 1.5rem;
+    border-radius: 22px;
+  }
+
+  .login-logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .login-card h1 {
+    font-size: 1.6rem;
+  }
+
+  .login-card p {
+    font-size: 0.9rem;
+  }
+
+  .input-group input,
+  button {
+    font-size: 0.95rem;
+    padding: 0.9rem;
+  }
+}

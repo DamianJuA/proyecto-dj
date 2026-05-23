@@ -1,0 +1,675 @@
+/* =============================================
+   MOBILE RESPONSIVE - DJ GUSTAVO DELGADILLO
+   Breakpoints:
+     1024px  → tablet landscape / small desktop
+     768px   → tablet portrait
+     480px   → mobile
+     360px   → mobile pequeño
+   ============================================= */
+
+
+/* =============================================
+   BOTÓN HAMBURGUESA (siempre definido)
+   ============================================= */
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 200;
+  background: none;
+  border: none;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #00e5ff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav-toggle.activo span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle.activo span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-toggle.activo span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =============================================
+   CORRECCIONES GLOBALES DE ANCHO FIJO
+   ============================================= */
+
+/* Elimina anchos fijos que rompen el layout */
+#galeria-preview {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#galeria-preview .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 1.5rem;
+}
+
+.footer-container {
+  padding: 0 1.5rem;
+}
+
+
+/* =============================================
+   TABLET GRANDE / SMALL DESKTOP  (≤ 1024px)
+   ============================================= */
+
+@media (max-width: 1024px) {
+
+  /* NAV */
+  nav {
+    padding: 0.9rem 1.8rem;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 7rem 2rem 4rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(4rem, 8vw, 6rem);
+  }
+
+  /* STATS */
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* SERVICIOS */
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+  }
+
+  /* PRECIOS */
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem;
+  }
+
+  /* CATÁLOGO */
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  /* GALERÍA */
+  .media-card {
+    flex: 0 0 500px !important;
+    height: 320px !important;
+  }
+
+  /* FOOTER SOCIAL */
+  .footer-socials-left {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+
+/* =============================================
+   TABLET  (≤ 768px)
+   ============================================= */
+
+@media (max-width: 768px) {
+
+  /* ──── NAV ──── */
+  nav {
+    padding: 0.85rem 1.2rem;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .nav-toggle {
+    display: flex;
+    order: 3;
+  }
+
+  .nav-logo {
+    width: 80px;
+    height: 44px;
+    order: 1;
+  }
+
+  /* Ocultar CTA del nav en móvil (aparecen dentro del menú) */
+  nav > a.nav-cta {
+    display: none;
+  }
+
+  /* Menú colapsable */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    order: 4;
+    padding: 0.5rem 0 1rem;
+    border-top: 1px solid rgba(0, 255, 255, 0.15);
+    margin-top: 0.5rem;
+  }
+
+  .nav-links.abierto {
+    display: flex;
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.85rem 0.5rem;
+    font-size: 0.9rem;
+    opacity: 1;
+    color: #ccc;
+  }
+
+  /* CTA dentro del menú móvil */
+  .nav-links .nav-mobile-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem 0;
+  }
+
+  .nav-links .nav-mobile-cta a {
+    text-align: center;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(0, 225, 255, 0.4);
+    border-radius: 4px;
+    color: rgb(0, 225, 255);
+    background: #111;
+    font-size: 0.85rem;
+  }
+
+  /* ──── HERO ──── */
+  .hero {
+    padding: 6rem 1.2rem 3rem;
+    min-height: 90vh;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 18vw, 5.5rem);
+    line-height: 0.9;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .hero-btns .btn-primary,
+  .hero-btns .btn-whatsapp,
+  .hero-btns .btn-outline {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* ──── STATS ──── */
+  .stats {
+    padding: 2rem 1.2rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .stat-num {
+    font-size: 2.6rem;
+  }
+
+  /* ──── SECCIÓN GENÉRICA ──── */
+  section {
+    padding: 4rem 1.2rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  /* ──── SERVICIOS ──── */
+  #servicios {
+    padding: 4rem 1.2rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .service-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
+
+  /* ──── PRECIOS ──── */
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .pricing-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .pricing-card:hover {
+    transform: none;
+  }
+
+  .pricing-price {
+    font-size: 3rem;
+  }
+
+  .anticipo-box {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .anticipo-label {
+    min-width: unset;
+  }
+
+  /* ──── TABLA PERSONAS ──── */
+  .people-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .people-table {
+    min-width: 480px;
+  }
+
+  /* ──── FORMULARIO ──── */
+  .form-container {
+    padding: 1.8rem 1.2rem;
+    border-radius: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .form-group.full {
+    grid-column: 1;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  /* ──── CATÁLOGO CABINAS ──── */
+  .catalog-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .catalog-card:hover {
+    transform: none;
+  }
+
+  .catalog-carousel .carousel-item {
+    height: 240px;
+  }
+
+  .catalog-actions {
+    flex-direction: column;
+  }
+
+  .btn-sm {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ──── GALERÍA ──── */
+  #galeria-preview {
+    padding: 2.5rem 0 !important;
+  }
+
+  .galeria-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.8rem !important;
+  }
+
+  .media-card {
+    flex: 0 0 85vw !important;
+    height: 220px !important;
+  }
+
+  /* ──── RESEÑAS ──── */
+  .resenas-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.2rem !important;
+  }
+
+  /* ──── FOOTER ──── */
+  #contacto {
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .footer-container {
+    padding: 0 1.2rem;
+  }
+
+  .footer-socials-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-socials-left .social-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .footer-bottom {
+    font-size: 0.82rem;
+  }
+
+  footer .container {
+    flex-direction: column !important;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  footer .footer-cols {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+  }
+
+  footer .footer-social {
+    justify-content: center;
+  }
+
+  /* ──── BOTONES FLOTANTES ──── */
+  .carrito-float-btn {
+    right: 16px;
+    bottom: 165px;
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+  }
+
+  #carrito-panel {
+    right: 10px;
+    bottom: 235px;
+    width: calc(100vw - 20px);
+    max-height: 72vh;
+  }
+
+  .music-float,
+  #music-toggle {
+    right: 16px;
+    bottom: 95px;
+  }
+
+  .calendar-float {
+    left: 16px;
+    bottom: 20px;
+  }
+}
+
+
+/* =============================================
+   MOBILE PEQUEÑO  (≤ 480px)
+   ============================================= */
+
+@media (max-width: 480px) {
+
+  nav {
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-logo {
+    width: 65px;
+    height: 38px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 5.5rem 1rem 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 20vw, 4rem);
+  }
+
+  .hero-badge {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.75rem;
+  }
+
+  /* STATS */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .stat-num {
+    font-size: 2.1rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  /* SERVICIOS */
+  #servicios {
+    padding: 3rem 1rem;
+  }
+
+  .service-card {
+    padding: 1.6rem 1.2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.6rem;
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+
+  /* PRECIOS */
+  .pricing-price {
+    font-size: 2.5rem;
+  }
+
+  /* FORMULARIO */
+  .form-container {
+    padding: 1.4rem 1rem;
+    border-radius: 14px;
+  }
+
+  /* CATÁLOGO */
+  .catalog-carousel .carousel-item {
+    height: 200px;
+  }
+
+  .catalog-name {
+    font-size: 1.2rem;
+  }
+
+  .catalog-price {
+    font-size: 1.3rem;
+  }
+
+  /* GALERÍA */
+  .galeria-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .media-card {
+    flex: 0 0 92vw !important;
+    height: 185px !important;
+  }
+
+  /* SECCIÓN */
+  .section-title {
+    font-size: clamp(1.8rem, 10vw, 2.5rem);
+  }
+
+  .divider {
+    margin-bottom: 2rem;
+  }
+
+  /* FOOTER */
+  .footer-socials-left .social-btn {
+    font-size: 0.85rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .footer-socials-left .social-btn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* MODAL MERCADO PAGO */
+  .mp-modal-box {
+    padding: 1.4rem;
+    border-radius: 16px;
+  }
+
+  .mp-modal-anticipo-highlight .monto {
+    font-size: 1.5rem;
+  }
+}
+
+
+/* =============================================
+   MOBILE MUY PEQUEÑO  (≤ 360px)
+   ============================================= */
+
+@media (max-width: 360px) {
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 22vw, 3.2rem);
+  }
+
+  .hero-btns {
+    max-width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .stat-num {
+    font-size: 1.8rem;
+  }
+
+  .nav-toggle span {
+    width: 22px;
+  }
+}
+
+
+/* =============================================
+   MEJORAS TÁCTILES GLOBALES
+   ============================================= */
+
+@media (max-width: 1024px) {
+  /* Quitar hover transforms en touch */
+  .service-card:hover,
+  .pricing-card:hover,
+  .catalog-card:hover {
+    transform: none !important;
+    box-shadow: inherit;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Tap targets mínimos de 44px */
+  .nav-links a,
+  .btn-sm,
+  .btn-primary,
+  .btn-outline,
+  .btn-whatsapp {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Texto base legible — evita zoom automático en iOS */
+  body {
+    font-size: 16px;
+  }
+
+  /* Inputs sin zoom en iOS */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Sin overflow horizontal */
+  body,
+  html {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+
+/* =============================================
+   CALENDARIO FLOTANTE - RESPONSIVE
+   ============================================= */
+
+@media (max-width: 768px) {
+  .calendar-panel {
+    left: 10px !important;
+    bottom: 90px !important;
+    width: calc(100vw - 20px) !important;
+    max-height: 60vh !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-panel {
+    bottom: 80px !important;
+  }
+}
